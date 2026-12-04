@@ -58,10 +58,20 @@ step-27 dip (+2.1% in 36 steps), RAY again at step 90 (+3.8%), RAY at step
 its step-221 bottom (+7.2% on the leftover 20%) — and a final partial RAY
 leg at step 255 (+2.7%, closed at the window end).
 
-## grade-local (sealed scorer, this repo)
+## grade-local (sealed scorer, this repo, `--driver process`)
 
-- Run 1: (to be filled after the first grade-local run)
-- Run 2 (determinism): (to be filled after the second grade-local run)
+- Run 1: score **1,135,071,265,392 pBTC (1.135071265392)**, final BTC
+  1,154,960,628,071 pBTC (1.154960628071), worst drawdown 17,220
+  millionths (1.7220%), 11 trades (ETH 0, SOL 2, RAY 9), 0 of 864
+  decisions rejected, fees 26,816,594,330 pBTC. Status finished.
+  result_sha256 `20b0ebd42a83251e85736fc04fa112025e62442ce7c95f11afa5cabedfbfe216`.
+- Run 2 (determinism): byte-identical — same score, same final BTC, same
+  drawdown, same 11 trades, same result_sha256, L1 regrade reproduced byte
+  for byte on both runs.
+
+The result_sha256 cannot equal the server's: this VM runs Node v24.22.1
+and the grader's own Node is v26.13.1; that moves the hash, not the score.
+On the server the entry runs in the pinned node22 image (Node 22.23.4).
 
 ## Risks (honest)
 
